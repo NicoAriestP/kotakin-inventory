@@ -12,6 +12,14 @@ class RoleSeeder extends Seeder
      */
     public function run(): void
     {
-        //
+        $roles = [
+            ['id' => \Illuminate\Support\Str::uuid(), 'name' => 'Administrator'],
+            ['id' => \Illuminate\Support\Str::uuid(), 'name' => 'Warehouse Staff'],
+            ['id' => \Illuminate\Support\Str::uuid(), 'name' => 'Manager'],
+        ];
+
+        foreach ($roles as $role) {
+            \App\Models\Role::create($role);
+        }
     }
 }
