@@ -14,12 +14,12 @@ return new class extends Migration
         Schema::create('products', function (Blueprint $table) {
             $table->uuid('id')->primary();
 
-            $table->foreignId('created_by')
+            $table->foreignUuid('created_by')
                 ->constrained('users')
                 ->onUpdate('cascade')
                 ->onDelete('restrict');
 
-            $table->foreignId('updated_by')
+            $table->foreignUuid('updated_by')
                 ->constrained('users')
                 ->onUpdate('cascade')
                 ->onDelete('restrict');
