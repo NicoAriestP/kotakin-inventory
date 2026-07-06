@@ -13,7 +13,9 @@ class UserSeeder extends Seeder
     public function run(): void
     {
         \App\Models\User::create([
+            'id' => \Illuminate\Support\Str::uuid(),
             'name' => 'Admin',
+            'role_id' => 1,
             'phone' => '081234567890',
             'email' => 'admin@test.com',
             'password' => \Illuminate\Support\Facades\Hash::make('password'),
@@ -21,25 +23,21 @@ class UserSeeder extends Seeder
         ]);
 
         \App\Models\User::create([
-            'name' => 'User 1',
+            'id' => \Illuminate\Support\Str::uuid(),
+            'name' => 'Budi',
+            'role_id' => 2,
             'phone' => '081234567891',
-            'email' => 'user1@test.com',
+            'email' => 'budi@test.com',
             'password' => \Illuminate\Support\Facades\Hash::make('password'),
             'remember_token' => \Illuminate\Support\Str::random(10),
         ]);
 
         \App\Models\User::create([
-            'name' => 'User 2',
+            'id' => \Illuminate\Support\Str::uuid(),
+            'name' => 'Andi',
+            'role_id' => 3,
             'phone' => '081234567892',
-            'email' => 'user2@test.com',
-            'password' => \Illuminate\Support\Facades\Hash::make('password'),
-            'remember_token' => \Illuminate\Support\Str::random(10),
-        ]);
-
-        \App\Models\User::create([
-            'name' => 'User 3',
-            'phone' => '081234567893',
-            'email' => 'user3@test.com',
+            'email' => 'andi@test.com',
             'password' => \Illuminate\Support\Facades\Hash::make('password'),
             'remember_token' => \Illuminate\Support\Str::random(10),
         ]);
