@@ -12,8 +12,24 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('stock_movements', function (Blueprint $table) {
-            $table->id();
+            $table->uuid('id')->primary();
+
+            $table->foreignUuid('created_by')
+                ->constrained('users')
+                ->onUpdate('cascade')
+                ->onDelete('restrict');
+
+            $table->foreignUuid('product_id')
+                ->constrained('products')
+                ->onUpdate('cascade')
+                ->onDelete('restrict');
+
+            $table->string('type', 20);
+            $table->integer('quantity');
+            $table->string('reference_number')->nullable();
+            $table->string('document_path')->nullable();
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 
