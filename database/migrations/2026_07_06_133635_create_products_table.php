@@ -12,8 +12,30 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('products', function (Blueprint $table) {
-            $table->id();
+            $table->uuid('id')->primary();
+
+            $table->foreignId('created_by')
+                ->constrained('users')
+                ->onUpdate('cascade')
+                ->onDelete('restrict');
+
+            $table->foreignId('updated_by')
+                ->constrained('users')
+                ->onUpdate('cascade')
+                ->onDelete('restrict');
+
+            $table->foreignUuid('category_id')
+                ->constrained('categories')
+                ->onUpdate('cascade')
+                ->onDelete('restrict');
+
+            $table->string('sku')->unique();
+            $table->string('name');
+            $table->integer('current_stock')->default(0);
+            $table->boolean('is_active')->default(true);
+            $table->json('specifications')->nullable();
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 
