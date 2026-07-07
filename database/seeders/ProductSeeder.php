@@ -15,7 +15,7 @@ class ProductSeeder extends Seeder
      */
     public function run(): void
     {
-        $userId = User::query()->value('id');
+        $adminId = User::query()->where('name', 'Admin')->value('id');
 
         $categoryIds = Category::query()
             ->pluck('id', 'name')
@@ -151,13 +151,13 @@ class ProductSeeder extends Seeder
                 ['sku' => $product['sku']],
                 [
                     'id' => (string) Str::uuid(),
-                    'created_by' => $userId,
-                    'updated_by' => $userId,
+                    'created_by' => $adminId,
+                    'updated_by' => $adminId,
                     'category_id' => $categoryId,
                     'name' => $product['name'],
                     'current_stock' => $product['current_stock'],
                     'is_active' => $product['is_active'],
-                    'specifications' => $product['specifications'],
+                    'specifications' => json_encode($product['specifications']),
                 ]
             );
         }
