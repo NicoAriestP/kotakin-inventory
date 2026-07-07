@@ -15,7 +15,7 @@ class StockMovementSeeder extends Seeder
      */
     public function run(): void
     {
-        $userId = User::query()->value('id');
+        $adminId = User::query()->where('name', 'Admin')->value('id');
 
         $productIds = Product::query()
             ->pluck('id', 'sku')
@@ -108,7 +108,7 @@ class StockMovementSeeder extends Seeder
                 ],
                 [
                     'id' => (string) Str::uuid(),
-                    'created_by' => $userId,
+                    'created_by' => $adminId,
                     'type' => $movement['type'],
                     'quantity' => $movement['quantity'],
                     'document_path' => $movement['document_path'],
