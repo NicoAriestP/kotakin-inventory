@@ -14,7 +14,7 @@ class CategorySeeder extends Seeder
      */
     public function run(): void
     {
-        $userId = User::query()->value('id');
+        $adminId = User::query()->where('name', 'Admin')->value('id');
 
         $categories = [
             [
@@ -64,8 +64,8 @@ class CategorySeeder extends Seeder
                 ['name' => $category['name']],
                 [
                     'id' => (string) Str::uuid(),
-                    'created_by' => $userId,
-                    'updated_by' => $userId,
+                    'created_by' => $adminId,
+                    'updated_by' => $adminId,
                     'description' => $category['description'],
                 ]
             );
