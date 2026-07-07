@@ -99,7 +99,7 @@ const highlights = [
                     </div>
 
                     <h1 class="text-4xl font-semibold tracking-tight text-[#211713] sm:text-5xl lg:text-6xl">
-                        Landing page sederhana untuk produk rumah tangga Kotakin.
+                        KOTAKIN: Solusi Perabot Rumah Tangga yang Praktis dan Rapi.
                     </h1>
 
                     <p class="mt-5 max-w-xl text-base leading-7 text-[#6e615a] sm:text-lg">
